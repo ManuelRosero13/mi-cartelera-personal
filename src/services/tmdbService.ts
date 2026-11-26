@@ -4,6 +4,22 @@ let configuracion: ConfiguracionImagenes | undefined;
 function objeto(valor: unknown): valor is Record<string, unknown> {
   return typeof valor === 'object' && valor !== null;
 }
+function nombresTMDB(valor: unknown): string[] {
+  if (!Array.isArray(valor)) return [];
+  const nombres = new Map<string, string>();
+  for (const elemento of valor) {
+    if (!objeto(elemento) || typeof elemento.name !== 'string') continue;
+    const nombre = elemento.name.trim().normalize('NFC');
+    const clave = nombre.toLocaleLowerCase('es');
+    if (nombre && !nombres.has(clave)) nombres.set(clave, nombre);
+  }
+  return [...nombres.values()].slice(0, 10);
+}
+function directoresTMDB(valor: unknown): string[] {
+  if (!Array.isArray(valor)) return [];
+  const crewDirectors = valor.filter((persona) => objeto(persona) && persona.job === 'Director');
+  return nombresTMDB(crewDirectors);
+}
 async function pedir(ruta: string): Promise<unknown> {
   const token = process.env.EXPO_PUBLIC_TMDB_TOKEN?.trim();
   if (!token) throw new Error('Falta configurar el token de TMDB.');
@@ -63,6 +79,10 @@ export function normalizarDetalle(datos: unknown, tipo: TipoMedio): DetalleObra 
       elenco.push({ id: actor.id, nombre: actor.name, personaje: typeof actor.character === 'string' && actor.character.trim() ? actor.character : 'Personaje no disponible' });
     }
   }
+  const runtime = datos.runtime;
+  const generos = nombresTMDB(datos.genres);
+  const duracionMin = tipo === 'movie' && typeof runtime === 'number' && Number.isInteger(runtime) && runtime > 0 && runtime <= 1000 ? runtime : null;
+  const directores = tipo === 'movie' && objeto(datos.credits) ? directoresTMDB(datos.credits.crew) : [];
   return {
     tmdbId: datos.id, tipo,
     titulo: typeof titulo === 'string' && titulo.trim() ? titulo : 'Sin título',
@@ -70,7 +90,7 @@ export function normalizarDetalle(datos: unknown, tipo: TipoMedio): DetalleObra 
     posterPath: typeof datos.poster_path === 'string' && datos.poster_path ? datos.poster_path : null,
     sinopsis: typeof datos.overview === 'string' && datos.overview.trim() ? datos.overview : 'No hay sinopsis disponible en español.',
     calificacionTmdb: typeof datos.vote_average === 'number' && Number.isFinite(datos.vote_average) && datos.vote_average >= 0 && datos.vote_average <= 10 && typeof datos.vote_count === 'number' && datos.vote_count > 0 ? datos.vote_average : null,
-    elenco,
+    elenco, generos, duracionMin, directores,
   };
 }
 export async function obtenerDetalle(tipo: TipoMedio, id: number): Promise<DetalleObra> {

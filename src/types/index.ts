@@ -15,6 +15,9 @@ export interface Obra {
   titulo: string;
   anio: string;
   posterPath: string | null;
+  generos?: string[];
+  duracionMin?: number | null;
+  directores?: string[];
 }
 export interface PaginaBusqueda {
   pagina: number;
@@ -31,6 +34,9 @@ export interface DetalleObra extends Obra {
   sinopsis: string;
   calificacionTmdb: number | null;
   elenco: IntegranteElenco[];
+  generos: string[];
+  duracionMin: number | null;
+  directores: string[];
 }
 export type RutasPila = {
   Login: undefined;
@@ -48,6 +54,11 @@ export interface ItemLista extends Obra {
   estado: EstadoVisto;
   calificacionPersonal: number | null;
   comentario: string;
+  vistaEn?: number | null;
+  actualizadoEn?: number;
+  generos?: string[];
+  duracionMin?: number | null;
+  directores?: string[];
 }
 
 export type EdicionEntrada = Pick<ItemLista, 'estado' | 'calificacionPersonal' | 'comentario'>;

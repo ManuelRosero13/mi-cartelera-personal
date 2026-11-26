@@ -32,7 +32,7 @@ function item(opciones: OpcionesItem = {}): ItemAnual {
     anio: '2020',
     posterPath: null,
     estado: opciones.estado ?? 'vista',
-    calificacionPersonal: opciones.calificacion ?? 4,
+    calificacionPersonal: opciones.calificacion === undefined ? 4 : opciones.calificacion,
     comentario: '',
     vistaEn: opciones.fecha ? Date.parse(opciones.fecha) : null,
     generos: opciones.generos ?? ['Drama'],

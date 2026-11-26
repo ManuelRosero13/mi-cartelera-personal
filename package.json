@@ -31,7 +31,7 @@
     "web": "expo start --web",
     "dev": "expo start",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/unit && node tests/cache.test.cjs",
+    "test": "vitest run tests/unit tests/epica tests/design && node tests/cache.test.cjs",
     "test:design": "vitest run tests/design",
     "test:epica": "vitest run tests/epica",
     "test:rules": "npx --yes firebase-tools@15.34.1 emulators:exec --only firestore --project demo-mi-cartelera-reglas \"node tests/firestore.rules.test.cjs\""

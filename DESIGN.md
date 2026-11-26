@@ -28,6 +28,9 @@ Los valores de color, espaciado y tamaño viven en `src/tema/`. Las pantallas y 
 | `warning` / `warningBackground` | `#F59E0B` / `#332002` | Datos incompletos o atención |
 | `danger` / `dangerBackground` | `#FF4444` / `#330808` | Errores y acciones que requieren atención |
 | `disabled` | `#A4B0BD` | Controles deshabilitados con lectura suficiente |
+| `tmdbCyan` | `#00B3E5` | Color de marca del logo oficial de TMDB |
+| `tmdbTeal` | `#3CBEC9` | Color de marca del logo oficial de TMDB |
+| `tmdbGreen` | `#90CEA1` | Color de marca del logo oficial de TMDB |
 
 Contrastes verificados para el tablero: blanco sobre `surface` 19,75:1; secundario sobre `surfaceLow` 6,35:1; `primary` sobre `surface` 14,57:1; `onPrimary` sobre `primary` 11,71:1; `onPrimaryContainer` sobre `primaryContainer` 10,45:1; advertencia sobre su fondo 7,25:1; error sobre su fondo 5,23:1; deshabilitado sobre tarjeta 7,78:1. El texto debe mantener al menos 4,5:1 frente a su fondo.
 

@@ -58,6 +58,7 @@
       .brand-glyph { display: grid; place-items: center; width: 46px; height: 46px; color: var(--primary); background: var(--surface-card); border: 1px solid var(--primary); border-radius: var(--radius-md); font-size: 24px; }
       .tmdb { max-width: 215px; color: var(--text-secondary); font-size: 12px; text-align: right; }
       .tmdb b { color: var(--text-primary); font-size: 14px; letter-spacing: .08em; }
+      .tmdb-mark { font-size: 15px; font-weight: 850; letter-spacing: .12em; background: linear-gradient(90deg, #00b3e5, #3cbec9, #90cea1); background-clip: text; color: transparent; }
       .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
       .swatch { overflow: hidden; border: 1px solid var(--surface-edge); border-radius: var(--radius-sm); }
       .chip { height: 48px; }
@@ -119,7 +120,7 @@
       <div class="grid">
         <section class="card wide">
           <h2>Marca</h2>
-          <div class="brand-row"><div class="wordmark"><span class="brand-glyph" aria-hidden="true">▣</span><span>MI CARTELERA PERSONAL</span></div><div class="tmdb"><b>TMDB</b><br />Este producto usa la API de TMDB; TMDB no lo respalda ni certifica.</div></div>
+          <div class="brand-row"><div class="wordmark"><span class="brand-glyph" aria-hidden="true">▣</span><span>MI CARTELERA PERSONAL</span></div><div class="tmdb"><span class="tmdb-mark">TMDB</span><br />Este producto usa la API de TMDB; TMDB no lo respalda ni certifica.</div></div>
           <p class="muted">Wordmark tipográfico, con un marco de pantalla como símbolo. La marca y atribución de TMDB permanecen visibles con jerarquía menor.</p>
         </section>
 

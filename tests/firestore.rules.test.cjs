@@ -16,11 +16,11 @@ const resultados = [];
   const anon = entorno.unauthenticatedContext().firestore();
   const ruta = 'usuarios/usuarioA/mi_lista/movie_550';
   const ref = db => doc(db, ruta);
-  const datos = () => ({ tmdbId: 550, tipo: 'movie', titulo: 'Obra de prueba', anio: '1999', posterPath: null, estado: 'por_ver', calificacionPersonal: null, comentario: '', agregadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
-  async function caso(nombre, accion) {
+  const datos = () => ({ tmdbId: 550, tipo: 'movie', titulo: 'Obra de prueba', anio: '1999', posterPath: null, estado: 'por_ver', calificacionPersonal: null, comentario: '', vistaEn: null, generos: ['Drama'], duracionMin: 120, directores: ['Directora'], agregadoEn: serverTimestamp(), actualizadoEn: serverTimestamp() });
+  async function caso(nombre, accion, semilla = datos()) {
     await entorno.clearFirestore();
     await entorno.withSecurityRulesDisabled(async ctx => {
-      await setDoc(ref(ctx.firestore()), { ...datos(), agregadoEn: Timestamp.fromMillis(1000), actualizadoEn: Timestamp.fromMillis(1000) });
+      await setDoc(ref(ctx.firestore()), { ...semilla, agregadoEn: Timestamp.fromMillis(1000), actualizadoEn: Timestamp.fromMillis(1000) });
     });
     try { await accion(); resultados.push({ prueba: nombre, resultado: 'correcto' }); console.log('OK: ' + nombre); }
     catch (error) { resultados.push({ prueba: nombre, resultado: 'fallo' }); throw error; }
@@ -34,11 +34,20 @@ const resultados = [];
     await caso('Otra cuenta no puede actualizar comentario', () => assertFails(updateDoc(ref(b), { comentario: 'Ajeno', actualizadoEn: serverTimestamp() })));
     await caso('Otra cuenta no puede borrar', () => assertFails(deleteDoc(ref(b))));
     await caso('Sin sesión no se puede actualizar', () => assertFails(updateDoc(ref(anon), { comentario: 'Ajeno', actualizadoEn: serverTimestamp() })));
-    await caso('Propietario puede actualizar estado y comentario', () => assertSucceeds(updateDoc(ref(a), { estado: 'viendo', comentario: 'En curso', actualizadoEn: serverTimestamp() })));
+    await caso('Propietario puede actualizar estado y comentario', () => assertSucceeds(updateDoc(ref(a), { estado: 'viendo', vistaEn: null, comentario: 'En curso', actualizadoEn: serverTimestamp() })));
     await caso('Propietario puede borrar', () => assertSucceeds(deleteDoc(ref(a))));
-    for (const nota of [1, 5]) await caso(`Vista permite nota ${nota}`, () => assertSucceeds(updateDoc(ref(a), { estado: 'vista', calificacionPersonal: nota, actualizadoEn: serverTimestamp() })));
-    for (const nota of [0, 6]) await caso(`Rechaza nota ${nota}`, () => assertFails(updateDoc(ref(a), { estado: 'vista', calificacionPersonal: nota, actualizadoEn: serverTimestamp() })));
-    for (const estado of ['por_ver','viendo']) await caso(`Rechaza calificación en ${estado}`, () => assertFails(updateDoc(ref(a), { estado, calificacionPersonal: 4, actualizadoEn: serverTimestamp() })));
+    for (const nota of [1, 5]) await caso(`Vista permite nota ${nota}`, () => assertSucceeds(updateDoc(ref(a), { estado: 'vista', vistaEn: serverTimestamp(), calificacionPersonal: nota, actualizadoEn: serverTimestamp() })));
+    for (const nota of [0, 6]) await caso(`Rechaza nota ${nota}`, () => assertFails(updateDoc(ref(a), { estado: 'vista', vistaEn: serverTimestamp(), calificacionPersonal: nota, actualizadoEn: serverTimestamp() })));
+    for (const estado of ['por_ver','viendo']) await caso(`Rechaza calificación en ${estado}`, () => assertFails(updateDoc(ref(a), { estado, vistaEn: null, calificacionPersonal: 4, actualizadoEn: serverTimestamp() })));
+    await caso('Rechaza transición a vista sin timestamp servidor', () => assertFails(updateDoc(ref(a), { estado: 'vista', vistaEn: Timestamp.fromMillis(1000), actualizadoEn: serverTimestamp() })));
+    await caso('Propietario puede salir de vista y limpiar la fecha', () => assertSucceeds(updateDoc(ref(a), { estado: 'viendo', vistaEn: null, calificacionPersonal: null, actualizadoEn: serverTimestamp() })), { ...datos(), estado: 'vista', calificacionPersonal: 4, vistaEn: Timestamp.fromMillis(1000) });
+    const legado = { ...datos(), estado: 'vista' };
+    delete legado.vistaEn; delete legado.generos; delete legado.duracionMin; delete legado.directores;
+    await caso('Acepta documento heredado y permite editar campos personales', () => assertSucceeds(updateDoc(ref(a), { comentario: 'Histórica', actualizadoEn: serverTimestamp() })), legado);
+    await caso('Migra una fecha heredada desde actualizadoEn', () => assertSucceeds(updateDoc(ref(a), { vistaEn: Timestamp.fromMillis(1000), actualizadoEn: serverTimestamp() })), legado);
+    await caso('Acepta actualización válida de metadatos', () => assertSucceeds(updateDoc(ref(a), { generos: ['Drama', 'Ciencia ficción'], duracionMin: 123, directores: ['Directora Uno'], actualizadoEn: serverTimestamp() })));
+    await caso('Rechaza duración negativa', () => assertFails(updateDoc(ref(a), { duracionMin: -5, actualizadoEn: serverTimestamp() })));
+    await caso('Rechaza más de diez géneros', () => assertFails(updateDoc(ref(a), { generos: Array.from({ length: 11 }, (_, index) => `Género ${index}`), actualizadoEn: serverTimestamp() })));
     await caso('Permite comentario de 500 caracteres', () => assertSucceeds(updateDoc(ref(a), { comentario: 'a'.repeat(500), actualizadoEn: serverTimestamp() })));
     await caso('Rechaza comentario de 501 caracteres', () => assertFails(updateDoc(ref(a), { comentario: 'a'.repeat(501), actualizadoEn: serverTimestamp() })));
     await caso('Rechaza estado desconocido', () => assertFails(updateDoc(ref(a), { estado: 'otro', actualizadoEn: serverTimestamp() })));

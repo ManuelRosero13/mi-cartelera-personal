@@ -84,16 +84,16 @@ Los campos pueden faltar en documentos heredados. Las reglas deben leerlos con v
 - No leer ni compartir `.env`; las claves públicas de Expo siguen excluidas del repositorio mediante `.env` y `.gitignore`.
 - Botones y selector con área táctil de al menos 44 px.
 
-## Puntos abiertos para consultar
+## Resoluciones de puntos abiertos
 
-1. Si una entrada antigua marcada `vista` no tiene un `actualizadoEn` válido, ¿se debe omitirla y mostrar un aviso o asignar una fecha de respaldo? D2 solo define el caso con `actualizadoEn`.
-2. ¿Cuándo se considera una obra “sin datos” para `obrasSinDatos`: cuando falla la petición TMDB completa, o también si la respuesta es correcta pero faltan uno o más metadatos (por ejemplo, duración o director)? D6 distingue el fallo de petición, pero no define respuestas parciales.
-3. Sin conexión, una entrada heredada sin `vistaEn` no puede migrarse. ¿Debe omitirse del total hasta conectarse, o mostrarse aparte como pendiente de fecha? D13 prohíbe migrarla offline, pero no determina cómo contarla.
-4. Si una migración de fecha sí tiene éxito pero la consulta de TMDB falla, ¿se mantiene la fecha migrada aunque la entrada se marque incompleta? La opción propuesta es conservarla, pero requiere confirmación.
-5. ¿Se aceptan cambios manuales de año del dispositivo como criterio para reinterpretar resúmenes anteriores? D3 indica usar la zona local actual; esta consecuencia no está definida.
+El estudiante aprobó estas reglas el 2026-11-26. Complementan D1–D13 sin cambiar sus criterios:
 
-Estos puntos no bloquean los requisitos explícitos; se consultan antes de fijar el comportamiento definitivo en la spec.
+1. **Entrada vista sin `actualizadoEn` válido:** se muestra como fecha pendiente y se excluye de los totales por año; no se inventa una fecha.
+2. **Metadatos parciales:** `obrasSinDatos` cuenta una obra del año cuando le falta algún metadato necesario para su tipo. Los datos que sí llegaron pueden aportar a sus métricas; una petición TMDB fallida no aporta metadatos.
+3. **Sin conexión y fecha ausente:** mostrar la entrada como fecha pendiente, fuera del resumen anual, hasta que pueda migrarse.
+4. **TMDB falla después de migrar la fecha:** conservar la fecha migrada y marcar la obra como incompleta según la regla 2.
+5. **Cambio de zona horaria del teléfono:** los años y meses se calculan con la zona horaria local actual. Al cambiarla, una obra puede quedar clasificada en otro año o mes.
 
 ## Aprobación
 
-Este PRD captura D1–D13 de la consigna. El estudiante revisa requisitos, puntos abiertos y backlog antes de autorizar la spec de implementación.
+Este PRD captura D1–D13 de la consigna y las resoluciones aprobadas de los cinco puntos abiertos. El estudiante revisa PRD, backlog y spec antes de autorizar implementación.

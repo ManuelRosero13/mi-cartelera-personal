@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brand board · Mi Cartelera Personal</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --surface: #070b0e;
+        --surface-low: #0d141c;
+        --surface-card: #151c24;
+        --surface-input: #1d2631;
+        --surface-edge: #263240;
+        --primary: #00ff66;
+        --primary-container: #003814;
+        --on-primary: #00290e;
+        --on-primary-container: #70ff9b;
+        --text-primary: #ffffff;
+        --text-secondary: #8a99a8;
+        --success: #00ff66;
+        --success-bg: #00240d;
+        --warning: #f59e0b;
+        --warning-bg: #332002;
+        --danger: #ff4444;
+        --danger-bg: #330808;
+        --locked: #a4b0bd;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --radius-pill: 999px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text-primary);
+        background: var(--surface);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 28px 18px 48px; background: var(--surface); }
+      .page { max-width: 1140px; margin: auto; }
+      h1 { margin: 5px 0 8px; font-size: 32px; line-height: 1.2; }
+      h2 { margin: 0 0 14px; font-size: 20px; }
+      h3 { margin: 0 0 8px; font-size: 16px; }
+      p { line-height: 1.5; }
+      .eyebrow { color: var(--primary); font: 700 14px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+      .intro, .muted { color: var(--text-secondary); }
+      .intro { max-width: 760px; font-size: 16px; }
+      .proposal { padding: 13px 16px; margin: 20px 0 24px; background: var(--warning-bg); border: 1px solid var(--warning); border-radius: var(--radius-md); color: var(--warning); }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .card { padding: 20px; background: var(--surface-low); border: 1px solid var(--surface-edge); border-radius: var(--radius-lg); box-shadow: inset 0 1px 0 #ffffff08; }
+      .wide { grid-column: 1 / -1; }
+      .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .wordmark { display: flex; align-items: center; gap: 12px; color: var(--text-primary); font-size: 22px; font-weight: 750; }
+      .brand-glyph { display: grid; place-items: center; width: 46px; height: 46px; color: var(--primary); background: var(--surface-card); border: 1px solid var(--primary); border-radius: var(--radius-md); font-size: 24px; }
+      .tmdb { max-width: 215px; color: var(--text-secondary); font-size: 12px; text-align: right; }
+      .tmdb b { color: var(--text-primary); font-size: 14px; letter-spacing: .08em; }
+      .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+      .swatch { overflow: hidden; border: 1px solid var(--surface-edge); border-radius: var(--radius-sm); }
+      .chip { height: 48px; }
+      .swatch p { margin: 0; padding: 8px; color: var(--text-secondary); font: 14px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .swatch strong { color: var(--text-primary); }
+      .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .table th, .table td { padding: 9px 6px; border-bottom: 1px solid var(--surface-edge); text-align: left; }
+      .pass { color: var(--success); font-weight: 750; }
+      .type-samples { display: grid; gap: 9px; }
+      .type-samples p { margin: 0; }
+      .display { font-size: 22px; font-weight: 750; text-transform: uppercase; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .body-sample { font-size: 16px; }
+      .telemetry { color: var(--primary); font: 700 18px ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .label { color: var(--text-secondary); font-size: 14px; font-weight: 650; text-transform: uppercase; }
+      .token-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .token { padding: 7px 10px; color: var(--text-primary); background: var(--surface-card); border: 1px solid var(--surface-edge); border-radius: var(--radius-pill); font: 14px ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .button { min-height: 48px; padding: 0 16px; color: var(--on-primary); background: var(--primary); border: 1px solid var(--primary); border-radius: var(--radius-sm); font: 750 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 0 12px #00ff6633; }
+      .button-secondary { color: var(--text-primary); background: var(--surface-input); border: 1px solid var(--text-secondary); box-shadow: none; }
+      .badge { display: inline-flex; min-height: 40px; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid currentColor; border-radius: var(--radius-sm); font-size: 14px; font-weight: 700; }
+      .poster { display: grid; place-items: center; width: 48px; height: 68px; flex: none; color: var(--text-secondary); background: linear-gradient(145deg, #263240, #101820); border: 1px solid #506375; border-radius: 5px; font-size: 20px; }
+      .work-card { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--surface-card); border: 1px solid var(--surface-edge); border-radius: var(--radius-md); }
+      .stars { color: var(--warning); font-size: 16px; letter-spacing: 2px; }
+      .progress { height: 14px; overflow: hidden; background: var(--surface-input); border: 1px solid #506375; border-radius: 3px; }
+      .progress span { display: block; width: 72%; height: 100%; background: var(--primary); box-shadow: 0 0 8px #00ff6655; }
+      .phone-wrap { display: flex; justify-content: center; padding: 8px 0; }
+      .phone { width: min(100%, 390px); padding: 9px; background: #020405; border: 1px solid #506375; border-radius: 24px; box-shadow: 0 18px 42px #000; }
+      .screen { min-height: 760px; padding: 14px; background: var(--surface); border: 1px solid #263240; border-radius: 17px; }
+      .screen-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-bottom: 1px solid var(--surface-edge); }
+      .screen-title { color: var(--primary); font-size: 22px; font-weight: 750; text-transform: uppercase; }
+      .year { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin: 14px 0; padding: 0 12px; color: var(--text-primary); background: var(--surface-input); border: 1px solid #506375; border-radius: var(--radius-sm); font-weight: 700; }
+      .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .metric { min-height: 86px; padding: 11px; background: var(--surface-card); border: 1px solid var(--surface-edge); border-radius: var(--radius-sm); }
+      .metric small { display: block; color: var(--text-secondary); font-size: 14px; }
+      .metric strong { display: block; margin: 5px 0 2px; color: var(--primary); font: 700 22px ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .section-title { margin: 19px 0 9px; color: var(--text-secondary); font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+      .chart { display: flex; height: 124px; align-items: end; justify-content: space-around; gap: 4px; padding: 9px 6px 5px; background: var(--surface-low); border: 1px solid var(--surface-edge); border-radius: var(--radius-sm); }
+      .bar-col { display: flex; height: 100%; flex: 1; flex-direction: column; justify-content: end; align-items: center; gap: 5px; color: var(--text-secondary); font: 14px ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .bar { width: 12px; min-height: 3px; background: var(--primary); border: 1px solid #70ff9b; box-shadow: 0 0 6px #00ff6633; }
+      .feature { display: flex; align-items: center; gap: 12px; padding: 11px; background: var(--surface-card); border: 1px solid var(--surface-edge); border-radius: var(--radius-sm); }
+      .feature .poster { width: 44px; height: 62px; }
+      .bottom-action { width: 100%; margin-top: 14px; }
+      .states { display: grid; gap: 8px; }
+      .state-row { padding: 11px; background: var(--surface-card); border: 1px solid currentColor; border-radius: var(--radius-sm); font-size: 14px; }
+      .state-ok { color: var(--success); background: var(--success-bg); }
+      .state-warn { color: var(--warning); background: var(--warning-bg); }
+      .state-error { color: var(--danger); background: var(--danger-bg); }
+      .state-off { color: var(--locked); background: var(--surface-card); }
+      @media (max-width: 720px) { body { padding: 20px 12px 36px; } .grid { grid-template-columns: 1fr; } .wide { grid-column: auto; } .swatches { grid-template-columns: repeat(2, 1fr); } .card { padding: 15px; } .brand-row { align-items: flex-start; flex-direction: column; } .tmdb { text-align: left; } }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="eyebrow">Sistema visual · aprobado por el estudiante</div>
+      <h1>Mi Cartelera Personal</h1>
+      <p class="intro">Bitácora cinematográfica con estética de HUD CRT: carbón profundo, paneles técnicos y acentos de fósforo verde. Los pósteres aparecen en las tarjetas como contenido; el fondo queda mate para mantener la lectura enfocada.</p>
+      <div class="proposal"><strong>Dirección aprobada:</strong> Orbital Hangar HUD adaptado a una cartelera personal. Esta paleta, la maqueta y los componentes guían <code>DESIGN.md</code>.</div>
+
+      <div class="grid">
+        <section class="card wide">
+          <h2>Marca</h2>
+          <div class="brand-row"><div class="wordmark"><span class="brand-glyph" aria-hidden="true">▣</span><span>MI CARTELERA PERSONAL</span></div><div class="tmdb"><b>TMDB</b><br />Este producto usa la API de TMDB; TMDB no lo respalda ni certifica.</div></div>
+          <p class="muted">Wordmark tipográfico, con un marco de pantalla como símbolo. La marca y atribución de TMDB permanecen visibles con jerarquía menor.</p>
+        </section>
+
+        <section class="card">
+          <h2>Color y contraste</h2>
+          <div class="swatches">
+            <div class="swatch"><div class="chip" style="background:#070b0e"></div><p><strong>surface</strong><br />#070B0E · CRT apagado</p></div>
+            <div class="swatch"><div class="chip" style="background:#0d141c"></div><p><strong>surface-low</strong><br />#0D141C · módulos</p></div>
+            <div class="swatch"><div class="chip" style="background:#151c24"></div><p><strong>surface-card</strong><br />#151C24 · tarjetas</p></div>
+            <div class="swatch"><div class="chip" style="background:#1d2631"></div><p><strong>surface-input</strong><br />#1D2631 · entradas</p></div>
+            <div class="swatch"><div class="chip" style="background:#00ff66"></div><p><strong>primary</strong><br />#00FF66 · acción/dato</p></div>
+            <div class="swatch"><div class="chip" style="background:#f59e0b"></div><p><strong>warning</strong><br />#F59E0B · atención</p></div>
+            <div class="swatch"><div class="chip" style="background:#ff4444"></div><p><strong>danger</strong><br />#FF4444 · error</p></div>
+            <div class="swatch"><div class="chip" style="background:#8a99a8"></div><p><strong>text-secondary</strong><br />#8A99A8 · apoyo</p></div>
+          </div>
+          <h3 style="margin-top:16px">Pares de texto sobre fondo</h3>
+          <table class="table"><thead><tr><th>Texto / fondo</th><th>Uso</th><th>Ratio</th></tr></thead><tbody>
+            <tr><td>#FFFFFF / #070B0E</td><td>Texto principal</td><td class="pass">19.75:1</td></tr>
+            <tr><td>#8A99A8 / #0D141C</td><td>Texto secundario</td><td class="pass">6.35:1</td></tr>
+            <tr><td>#00FF66 / #070B0E</td><td>Fósforo / activo</td><td class="pass">14.57:1</td></tr>
+            <tr><td>#00290E / #00FF66</td><td>Texto de botón</td><td class="pass">11.71:1</td></tr>
+            <tr><td>#70FF9B / #003814</td><td>Panel activo</td><td class="pass">10.45:1</td></tr>
+            <tr><td>#F59E0B / #332002</td><td>Advertencia</td><td class="pass">7.25:1</td></tr>
+            <tr><td>#FF4444 / #330808</td><td>Error</td><td class="pass">5.23:1</td></tr>
+            <tr><td>#A4B0BD / #151C24</td><td>Deshabilitado</td><td class="pass">7.78:1</td></tr>
+          </tbody></table>
+        </section>
+
+        <section class="card">
+          <h2>Tipografía</h2>
+          <p class="muted">Familia del sistema para la interfaz; monoespaciada para fechas, cifras y etiquetas técnicas.</p>
+          <div class="type-samples"><p class="display">22 px · encabezado de pantalla</p><p class="heading">20 px · nombre de obra</p><p class="label">14 px · sección / estado</p><p class="body-sample">16 px · texto e interacción</p><p class="telemetry">18 px · 18 OBRAS · 21,4 H</p></div>
+          <p class="muted">Tamaño base mínimo 16 px. Metadatos y etiquetas: mínimo 14 px para lectura en móvil.</p>
+        </section>
+
+        <section class="card">
+          <h2>Espacio y forma</h2>
+          <p class="muted">Retícula móvil de 390 px, módulos compactos y paneles de esquinas definidas.</p>
+          <div class="token-row"><span class="token">4 px</span><span class="token">8 px</span><span class="token">12 px</span><span class="token">16 px</span><span class="token">24 px</span><span class="token">32 px</span><span class="token">radio 6</span><span class="token">10</span><span class="token">14 px</span></div>
+          <p><strong>Zona táctil ≥44 px.</strong> Botón principal 48–52 px; campos y selectores ≥48 px. Separación de tarjetas 16 px y de secciones 24 px.</p>
+        </section>
+
+        <section class="card">
+          <h2>Componentes existentes</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px"><button class="button">+ Agregar a mi lista</button><button class="button button-secondary">Buscar obra</button></div>
+          <div class="work-card"><div class="poster" aria-hidden="true">▣</div><div><strong>Interestelar</strong><div class="stars" aria-label="4 de 5 estrellas">★★★★☆</div><span class="muted">2014 · Película</span></div></div>
+          <p style="margin-bottom:6px"><span class="badge" style="color:#8a99a8;background:#0d141c">○ POR VER</span></p>
+          <p style="margin:0"><span class="badge" style="color:#f59e0b;background:#332002">▲ VIENDO</span> <span class="badge" style="color:#00ff66;background:#00240d">✓ VISTA</span></p>
+          <p class="muted">Botón, tarjeta de obra con póster, estado codificado por símbolo + texto + color, selector y estrellas.</p>
+        </section>
+
+        <section class="card">
+          <h2>Componentes de «Mi año»</h2>
+          <p class="label">Selector de año</p><div class="year"><span>‹</span><span>2026</span><span>›</span></div>
+          <p class="label">Barra mensual · ejemplo</p><div class="progress" role="img" aria-label="Actividad mensual: 72 por ciento del valor máximo"><span></span></div>
+          <p class="label" style="margin-top:14px">Estados de pantalla</p>
+          <div class="states"><div class="state-row state-ok">✓ RESUMEN LISTO · 18 obras vistas</div><div class="state-row state-warn">▲ FALTAN DATOS · 2 obras sin duración</div><div class="state-row state-error">✕ ERROR DE CARGA · Reintentar</div><div class="state-row state-off">◉ SIN CONEXIÓN · Mostrando copia guardada</div></div>
+          <p class="muted">Tarjetas de dato, selector de año, barras mensuales, obra destacada y estados vacío/carga/error/offline.</p>
+        </section>
+
+        <section class="card wide">
+          <h2>Pantalla de ejemplo · Mi año en cine</h2>
+          <p class="muted">Maqueta de teléfono formada con los componentes del tablero. Valores ilustrativos.</p>
+          <div class="phone-wrap"><div class="phone"><div class="screen">
+            <header class="screen-head"><span class="screen-title">Mi año en cine</span><span class="telemetry" style="font-size:14px">● ONLINE</span></header>
+            <div class="year"><span>‹</span><span>2026</span><span>›</span></div>
+            <div class="metrics">
+              <div class="metric"><small>Obras vistas</small><strong>18</strong><small>12 películas · 6 series</small></div>
+              <div class="metric"><small>Horas de cine</small><strong>21,4 h</strong><small>Películas del año</small></div>
+              <div class="metric"><small>Género más visto</small><strong>Drama</strong><small>5 obras</small></div>
+              <div class="metric"><small>Director más visto</small><strong style="font-size:18px">Nolan</strong><small>3 películas</small></div>
+            </div>
+            <div class="section-title">Actividad por mes</div>
+            <div class="chart" aria-label="Barras de actividad anual">
+              <div class="bar-col"><div class="bar" style="height:23%"></div>E</div><div class="bar-col"><div class="bar" style="height:38%"></div>F</div><div class="bar-col"><div class="bar" style="height:16%"></div>M</div><div class="bar-col"><div class="bar" style="height:52%"></div>A</div><div class="bar-col"><div class="bar" style="height:32%"></div>M</div><div class="bar-col"><div class="bar" style="height:68%"></div>J</div><div class="bar-col"><div class="bar" style="height:40%"></div>J</div><div class="bar-col"><div class="bar" style="height:84%"></div>A</div><div class="bar-col"><div class="bar" style="height:30%"></div>S</div><div class="bar-col"><div class="bar" style="height:60%"></div>O</div><div class="bar-col"><div class="bar" style="height:26%"></div>N</div><div class="bar-col"><div class="bar" style="height:44%"></div>D</div>
+            </div>
+            <div class="section-title">Obra destacada · 5/5</div>
+            <div class="feature"><div class="poster" aria-hidden="true">▣</div><div><strong>Interestelar</strong><div class="stars">★★★★★</div><span class="muted">Vista en junio</span></div></div>
+            <button class="button bottom-action">Abrir mi lista</button>
+          </div></div></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

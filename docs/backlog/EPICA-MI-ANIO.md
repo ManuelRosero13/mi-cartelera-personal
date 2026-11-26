@@ -210,6 +210,28 @@ Como usuario de Mi Cartelera, quiero consultar un resumen del año en el que vi 
 - **A5-T1 — Estados del resumen:** mensajes de carga, error, vacío, faltantes y offline. **DoD:** cada estado asociado a un caso de prueba o paso manual.
 - **A5-T2 — Verificación humana:** documentar acciones esperadas y resultado obtenido en iPhone. **DoD:** última columna llenada por el estudiante; el agente no inventa resultados.
 
+## Criterios complementarios aprobados
+
+**CA-A17 — Fecha pendiente y zona horaria**
+
+- **DADO** una obra en estado `vista` que no tiene `vistaEn` ni un `actualizadoEn` válido
+- **CUANDO** consulto el resumen con conexión o desde la caché sin conexión
+- **ENTONCES** se muestra como fecha pendiente y se excluye de los totales de cualquier año
+- **Y** una obra con `vistaEn` se asigna al año y mes según la zona horaria local actual del teléfono
+
+**Verificación:** Vitest con obra sin fecha y con marcas cercanas al cambio de año; revisión manual de la etiqueta de fecha pendiente en el teléfono.
+
+**CA-A18 — Metadatos parciales y fallo tras migrar fecha**
+
+- **DADO** una obra del año a la que le faltan metadatos requeridos para su tipo, o cuya consulta TMDB falló
+- **CUANDO** se completa el resumen
+- **ENTONCES** la obra cuenta como incompleta, conserva su lugar en el total y aporta los metadatos válidos disponibles a sus métricas
+- **Y** si `vistaEn` ya se migró antes del fallo TMDB, la fecha permanece guardada
+
+**Verificación:** Vitest del servicio y el agregador con datos parciales y fallo de consulta; comprobar el documento tras una migración exitosa seguida de un fallo TMDB.
+
+**Ticket complementario:** incluir CA-A17 y CA-A18 en los tests-first del dominio/servicios y en `docs/VERIFICACION.md`.
+
 ## Cobertura D1–D13
 
 | Decisión | Criterio       |

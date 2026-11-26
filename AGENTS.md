@@ -46,8 +46,8 @@ Antes de empezar cualquier cambio, revisa también `docs/AUDITORIA.md` y los doc
 
 ## Comandos actuales
 
-- `npm test`: pruebas del modelo/caché y sensores Vitest.
-- `npm run test:design`: sensor visual de colores fijos; lista las ubicaciones del Proyecto 3 hasta que se migren a `src/tema/`.
+- `npm test`: pruebas unitarias, lógica de la épica, sensor de colores y caché.
+- `npm run test:design`: ejecuta de forma aislada el sensor visual de colores fijos.
 - `npm run test:rules`: suite de reglas con el emulador local de Firestore.
 - `npx tsc --noEmit` (también disponible como `npm run typecheck`): comprobación TypeScript.
 - `npm run dev`: servidor Expo para revisar en Expo Go.

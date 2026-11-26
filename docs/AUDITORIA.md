@@ -40,3 +40,41 @@ Esta auditoría separa el estado de la versión Proyecto 3 de los requisitos nue
 ## Cierre de la auditoría inicial
 
 La base funcional del Proyecto 3 está disponible para extender. El principal riesgo técnico para esta épica está en migrar el esquema y las reglas sin invalidar documentos existentes; el principal riesgo de proceso es avanzar con código antes del PRD, backlog, brand board y spec. La implementación de Mi año en cine queda fuera de esta auditoría inicial y debe seguir los hitos en orden. El informe de npm del 2026-11-26 detecta avisos de seguridad en dependencias transitivas; se aplicaron las actualizaciones compatibles y permanecen 12 avisos en el árbol bloqueado; no se forzó una degradación de Firebase. La prueba del emulador intentada en este entorno no pudo terminar por acceso de Firebase CLI a su configuración local.
+
+## Cierre de auditoría — 2026-11-26
+
+### Resultado
+
+La épica **Mi año en cine** está implementada en la rama `epica-mi-anio`. Se añadieron su PRD, historias y criterios, brief, brand board, `DESIGN.md`, spec, dominio, servicios, tokens, pantalla y sensores. Las reglas conservan el aislamiento por UID y se publicaron en Firebase. El estudiante confirmó que el flujo principal funciona en Expo Go y que Mi año se actualiza después de guardar una edición de Mi lista.
+
+| Hallazgos iniciales                              | Cierre                                                                                                                                                         |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01, A-08 y A-09 — trazabilidad y documentación | PRD, backlog, spec, matriz de verificación, README, guion de demo y bitácora de IA están presentes y se actualizaron.                                          |
+| A-02 y A-03 — harness y pruebas                  | Existen instrucciones, skill de commit, hook de formato y pruebas unitarias. `npm test` reúne pruebas unitarias, dominio, sensor visual y caché.               |
+| A-04, A-05 y A-06 — modelo, reglas y resumen     | Implementados con fecha de visionado, compatibilidad con documentos antiguos, metadatos y cálculo anual tipado. El estudiante publicó las reglas actualizadas. |
+| A-07 — diseño sin sistema                        | Resuelto con brief, brand board Orbital Hangar, `DESIGN.md`, tokens y sensor de colores.                                                                       |
+| A-10 — avisos de dependencias                    | Riesgo conocido: no se forzó una degradación incompatible. Revisar avisos antes de una publicación de producción.                                              |
+
+### Verificación final de esta revisión
+
+- `npm test`: 26 pruebas de Vitest correctas y las comprobaciones de caché/modelo correctas.
+- `npm run typecheck`: correcto.
+- `git diff --check`: correcto.
+- `.env`: ignorado por Git y ausente de `git ls-files`; no se leyó su contenido.
+- Rama actual: `epica-mi-anio`; etiqueta base: `p3-final`.
+- No se subieron cambios a GitHub durante esta revisión.
+
+El informe existente `docs/pruebas-reglas.json` registra 30 casos correctos, pero su SHA-256 no coincide con el `firestore.rules` actual. Se intentó repetir `npm run test:rules`; no pudo descargar Firebase CLI porque el entorno no resolvió `registry.npmjs.org`. Por esta discrepancia no se afirma aquí que los 30 casos prueben exactamente el archivo actual. La app sí confirmó el guardado normal después de que el estudiante publicara las reglas actualizadas.
+
+### Observación del selector de año
+
+La captura recibida muestra únicamente 2026. La regla D4 especifica que aparecen años con obras vistas más el año actual, de modo que la cuenta actual no ofrece otro año si aún no tiene obras fechadas fuera de 2026. Se añadió una explicación a la pantalla. La selección entre años distintos queda pendiente de verificarse cuando exista al menos una obra vista fechada en otro año; no se cambió D4 para ofrecer años sin registros.
+
+### Pendientes y límites conocidos
+
+- Verificar en Expo Go que el mensaje aclaratorio del selector aparece y seleccionar dos años distintos usando un perfil que tenga obras fechadas en ambos.
+- Completar en `docs/VERIFICACION.md` la prueba anual de año vacío, error, metadatos incompletos y modo sin conexión cuando se ejecute en el teléfono.
+- Confirmar visualmente Acerca de en iPhone.
+- Repetir el emulador de reglas cuando el Firebase CLI esté disponible y actualizar su informe/hash.
+- La verificación de esta entrega es Expo Go; la exportación de producción con Hermes no se considera verificada.
+- Los cambios están pendientes de commits locales. No se ha hecho `git push`.

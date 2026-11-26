@@ -20,16 +20,16 @@ La obra sigue guardándose en `usuarios/{uid}/mi_lista/{itemId}`. Se amplían el
 
 ## 3. Capas y responsabilidades
 
-| Capa | Cambio propuesto | Responsabilidad |
-| --- | --- | --- |
-| `src/types/index.ts` | Ampliar `ItemLista`, `DetalleObra` y tipos de resultado del resumen | Contratos TypeScript; campos nuevos pueden faltar en documentos antiguos |
-| `src/dominio/resumenAnual.ts` | Crear `aniosDisponibles` y `resumenAnual` | Cálculos puros; sin Firebase, UI, lectura del reloj ni estado global |
-| `src/services/tmdbService.ts` | Normalizar géneros, duración y dirección | Obtener detalle en español usando `append_to_response=credits` |
-| `src/services/listaService.ts` | Ampliar alta/edición y añadir migración y completado de datos | Escrituras del propietario con marcas de servidor; actualizar solo campos permitidos |
-| `src/services/cacheService.ts` y `src/context/CarteleraContext.tsx` | Reutilizar caché y acciones existentes; añadir estado/progreso anual | Mantener Firestore, estado de contexto y copia AsyncStorage coherentes |
-| `src/screens/Inicio.tsx` | Agregar pestaña `Mi año` | Navegación a la nueva pantalla |
-| `src/screens/MiAnio.tsx` y componentes | Crear resumen, selector, tarjetas, barras y estados | Presentación; consume contexto/servicios y tokens de `src/tema/` |
-| `firestore.rules` | Permitir y validar campos nuevos de forma compatible | Conservar aislamiento por UID y validar las reglas de negocio en servidor |
+| Capa                                                                | Cambio propuesto                                                     | Responsabilidad                                                                      |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/types/index.ts`                                                | Ampliar `ItemLista`, `DetalleObra` y tipos de resultado del resumen  | Contratos TypeScript; campos nuevos pueden faltar en documentos antiguos             |
+| `src/dominio/resumenAnual.ts`                                       | Crear `aniosDisponibles` y `resumenAnual`                            | Cálculos puros; sin Firebase, UI, lectura del reloj ni estado global                 |
+| `src/services/tmdbService.ts`                                       | Normalizar géneros, duración y dirección                             | Obtener detalle en español usando `append_to_response=credits`                       |
+| `src/services/listaService.ts`                                      | Ampliar alta/edición y añadir migración y completado de datos        | Escrituras del propietario con marcas de servidor; actualizar solo campos permitidos |
+| `src/services/cacheService.ts` y `src/context/CarteleraContext.tsx` | Reutilizar caché y acciones existentes; añadir estado/progreso anual | Mantener Firestore, estado de contexto y copia AsyncStorage coherentes               |
+| `src/screens/Inicio.tsx`                                            | Agregar pestaña `Mi año`                                             | Navegación a la nueva pantalla                                                       |
+| `src/screens/MiAnio.tsx` y componentes                              | Crear resumen, selector, tarjetas, barras y estados                  | Presentación; consume contexto/servicios y tokens de `src/tema/`                     |
+| `firestore.rules`                                                   | Permitir y validar campos nuevos de forma compatible                 | Conservar aislamiento por UID y validar las reglas de negocio en servidor            |
 
 No se agregan dependencias de interfaz ni de gráficas. Las pantallas no llaman directamente a Firebase o TMDB.
 
@@ -37,12 +37,12 @@ No se agregan dependencias de interfaz ni de gráficas. Las pantallas no llaman 
 
 Ruta: `usuarios/{uid}/mi_lista/{itemId}`. `itemId` mantiene la forma `${tipo}_${tmdbId}`.
 
-| Campo | Tipo Firestore | Tipo en app | Regla |
-| --- | --- | --- | --- |
-| `vistaEn` | timestamp o `null` | milisegundos UTC o `null`; opcional al leer documentos heredados | Se asigna con hora del servidor al entrar en `vista`; se limpia al salir |
-| `generos` | lista de textos | `string[]` | Nombres de TMDB en español; máximo 10 |
-| `duracionMin` | entero positivo o `null` | `number \| null` | Solo películas; entre 1 y 1000 cuando está presente |
-| `directores` | lista de textos | `string[]` | Solo películas; máximo 10; series usan `[]` |
+| Campo         | Tipo Firestore           | Tipo en app                                                      | Regla                                                                    |
+| ------------- | ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `vistaEn`     | timestamp o `null`       | milisegundos UTC o `null`; opcional al leer documentos heredados | Se asigna con hora del servidor al entrar en `vista`; se limpia al salir |
+| `generos`     | lista de textos          | `string[]`                                                       | Nombres de TMDB en español; máximo 10                                    |
+| `duracionMin` | entero positivo o `null` | `number \| null`                                                 | Solo películas; entre 1 y 1000 cuando está presente                      |
+| `directores`  | lista de textos          | `string[]`                                                       | Solo películas; máximo 10; series usan `[]`                              |
 
 Los campos nuevos se escriben en altas nuevas. En lectura, `vistaEn`, `generos`, `duracionMin` y `directores` pueden faltar en documentos previos; no se asume que la ausencia sea equivalente a una migración completada. `ItemLista` conserva suficiente información para detectar campos ausentes. La normalización no modifica datos personales.
 
@@ -107,12 +107,12 @@ export interface ResumenAnual {
 }
 
 export function aniosDisponibles(
-  items: ItemLista[], anioActual: number, zonaHoraria: string,
+  items: ItemLista[],
+  anioActual: number,
+  zonaHoraria: string,
 ): number[];
 
-export function resumenAnual(
-  items: ItemLista[], anio: number, zonaHoraria: string,
-): ResumenAnual;
+export function resumenAnual(items: ItemLista[], anio: number, zonaHoraria: string): ResumenAnual;
 ```
 
 Las funciones reciben explícitamente año actual y zona horaria del dispositivo; no leen el reloj ni la zona del proceso por sí solas. `vistaEn` es una fecha UTC normalizada por el servicio y se clasifica por año/mes calendario local usando la zona recibida.
@@ -158,30 +158,30 @@ La pantalla muestra selector de año, total y desglose, horas, género, director
 6. **A3-T1 / A2-T4 / A5-T2 — interfaz:** pestaña, resumen, selector, estados y verificación humana.
 7. **Paso 15 — tokens:** crear `src/tema/` con los valores de `DESIGN.md` antes de migrar pantallas existentes y hacer pasar el sensor de colores.
 
-Antes de cada commit de código ejecutar `npm test` y `npx tsc --noEmit`. `npm run test:design` ejecuta por separado el sensor visual, que actualmente debe detectar colores fijos del Proyecto 3; al completar el ticket de tokens se incorpora al flujo verde habitual.
+Antes de cada commit de código ejecutar `npm test` y `npx tsc --noEmit`. `npm test` incluye las pruebas del dominio y el sensor visual de colores; `npm run test:design` permite ejecutar ese sensor de forma aislada.
 
 ## 12. Criterio → verificación
 
-| Criterio | Verificación asignada |
-| --- | --- |
-| CA-A1 / D1 | Vitest: entrar, salir y volver a `vista`; editar comentario/calificación conserva fecha. Emulator: marca servidor. |
-| CA-A2 / D3 | Vitest: límites de año local, obra única y zona horaria explícita. |
-| CA-A3 / D5 | Vitest con fixtures movie/tv: géneros, runtime, directores y topes de 10; documento Firestore. |
-| CA-A4 / D6 | Test de servicio: cola secuencial, fallo aislado y total conservado; inspección de progreso en iPhone. |
-| CA-A5 / D7 | Vitest: suma, redondeo a un decimal, series y películas sin duración. |
-| CA-A6 / D8 | Vitest: cantidad, promedio, sin calificar y desempate alfabético español. |
-| CA-A7 / D9 | Vitest: directores únicos de películas y desempates; caso sin director. |
-| CA-A8 / D10 | Vitest: 12 meses y empate hacia mes más reciente. |
-| CA-A9 / D11 | Vitest: calificación, empate por fecha y lista sin calificadas. |
-| CA-A10 / D12 | iPhone/Expo Go: año vacío y botón `Ir a Mi lista`. |
-| CA-A11 / D4 | Vitest: años ordenados, actual incluido y seleccionado al abrir; revisar en teléfono. |
-| CA-A12 / D2 | Test de migración idempotente y Firestore emulator; comparación de campos personales. |
-| CA-A13 / D5–D6 | Test de campos heredados y escritura incremental; fallo TMDB conserva fecha/total. |
-| CA-A14 / D6 | Test de progreso en orden y fallo intermedio; provocar error de red en teléfono. |
-| CA-A15 / D13 | iPhone en modo avión: caché visible, aviso y ausencia de migración/solicitudes. |
-| CA-A16 | Recorrido de carga, error, vacío, incompleto y offline; registrar resultado real en `docs/VERIFICACION.md`. |
-| Resoluciones 1, 3 y 5 | Vitest: fecha pendiente excluida del año y fecha límite reinterpretada con la zona horaria explícita; iPhone offline: fecha pendiente visible. |
-| Resoluciones 2 y 4 | Vitest de agregación/servicio: campos parciales cuentan como incompletos y los presentes se aprovechan; fallo TMDB posterior a migración conserva `vistaEn`. |
+| Criterio              | Verificación asignada                                                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| CA-A1 / D1            | Vitest: entrar, salir y volver a `vista`; editar comentario/calificación conserva fecha. Emulator: marca servidor.                                           |
+| CA-A2 / D3            | Vitest: límites de año local, obra única y zona horaria explícita.                                                                                           |
+| CA-A3 / D5            | Vitest con fixtures movie/tv: géneros, runtime, directores y topes de 10; documento Firestore.                                                               |
+| CA-A4 / D6            | Test de servicio: cola secuencial, fallo aislado y total conservado; inspección de progreso en iPhone.                                                       |
+| CA-A5 / D7            | Vitest: suma, redondeo a un decimal, series y películas sin duración.                                                                                        |
+| CA-A6 / D8            | Vitest: cantidad, promedio, sin calificar y desempate alfabético español.                                                                                    |
+| CA-A7 / D9            | Vitest: directores únicos de películas y desempates; caso sin director.                                                                                      |
+| CA-A8 / D10           | Vitest: 12 meses y empate hacia mes más reciente.                                                                                                            |
+| CA-A9 / D11           | Vitest: calificación, empate por fecha y lista sin calificadas.                                                                                              |
+| CA-A10 / D12          | iPhone/Expo Go: año vacío y botón `Ir a Mi lista`.                                                                                                           |
+| CA-A11 / D4           | Vitest: años ordenados, actual incluido y seleccionado al abrir; revisar en teléfono.                                                                        |
+| CA-A12 / D2           | Test de migración idempotente y Firestore emulator; comparación de campos personales.                                                                        |
+| CA-A13 / D5–D6        | Test de campos heredados y escritura incremental; fallo TMDB conserva fecha/total.                                                                           |
+| CA-A14 / D6           | Test de progreso en orden y fallo intermedio; provocar error de red en teléfono.                                                                             |
+| CA-A15 / D13          | iPhone en modo avión: caché visible, aviso y ausencia de migración/solicitudes.                                                                              |
+| CA-A16                | Recorrido de carga, error, vacío, incompleto y offline; registrar resultado real en `docs/VERIFICACION.md`.                                                  |
+| Resoluciones 1, 3 y 5 | Vitest: fecha pendiente excluida del año y fecha límite reinterpretada con la zona horaria explícita; iPhone offline: fecha pendiente visible.               |
+| Resoluciones 2 y 4    | Vitest de agregación/servicio: campos parciales cuentan como incompletos y los presentes se aprovechan; fallo TMDB posterior a migración conserva `vistaEn`. |
 
 ## 13. Resoluciones incorporadas del PRD
 

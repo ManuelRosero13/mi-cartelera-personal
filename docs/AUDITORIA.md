@@ -64,7 +64,7 @@ La épica **Mi año en cine** está implementada en la rama `epica-mi-anio`. Se 
 - Rama actual: `epica-mi-anio`; etiqueta base: `p3-final`.
 - No se subieron cambios a GitHub durante esta revisión.
 
-El informe existente `docs/pruebas-reglas.json` registra 30 casos correctos, pero su SHA-256 no coincide con el `firestore.rules` actual. Se intentó repetir `npm run test:rules`; no pudo descargar Firebase CLI porque el entorno no resolvió `registry.npmjs.org`. Por esta discrepancia no se afirma aquí que los 30 casos prueben exactamente el archivo actual. La app sí confirmó el guardado normal después de que el estudiante publicara las reglas actualizadas.
+El 2026-11-26 el estudiante ejecutó `npm.cmd run test:rules` en Windows. Las **37 pruebas de reglas pasaron** en el emulador local `demo-mi-cartelera-reglas`, el proceso terminó con código 0 y el SHA-256 del informe coincide con `firestore.rules`. El emulador no accedió a producción. La publicación real de las reglas se verificó por separado en Firebase Console.
 
 ### Observación del selector de año
 
@@ -72,9 +72,9 @@ La captura recibida muestra únicamente 2026. La regla D4 especifica que aparece
 
 ### Pendientes y límites conocidos
 
-- Verificar en Expo Go que el mensaje aclaratorio del selector aparece y seleccionar dos años distintos usando un perfil que tenga obras fechadas en ambos.
-- Completar en `docs/VERIFICACION.md` la prueba anual de año vacío, error, metadatos incompletos y modo sin conexión cuando se ejecute en el teléfono.
-- Confirmar visualmente Acerca de en iPhone.
-- Repetir el emulador de reglas cuando el Firebase CLI esté disponible y actualizar su informe/hash.
+- El estudiante confirmó en Expo Go la carga, año vacío, actualización tras guardar, salida del estado `vista` y modo sin conexión; estos resultados se registraron en `docs/VERIFICACION.md`.
+- Repetir la selección cuando haya obras vistas en dos años distintos; la cuenta de prueba actual solo ofrece un año, de acuerdo con D4.
+- El estudiante confirmó como correcto el paso manual de observación de metadatos y errores; no reportó fallos durante ese recorrido.
+- El estudiante confirmó visualmente en iPhone que Acerca de muestra correctamente el logo y la atribución de TMDB.
 - La verificación de esta entrega es Expo Go; la exportación de producción con Hermes no se considera verificada.
 - Los cambios están pendientes de commits locales. No se ha hecho `git push`.

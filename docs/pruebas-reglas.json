@@ -1,7 +1,7 @@
 {
   "entorno": "Emulador local de Firestore; no producción",
   "proyecto": "demo-mi-cartelera-reglas",
-  "reglasSha256": "1248409c47d441f022f4d0d7d7ef637d6acd83363691cb2a5e6fb547fea9ba67",
+  "reglasSha256": "1ca73937f954646468dc3b81c277bf082b1356bbcd20b6860fec78d390e21bae",
   "resultados": [
     {
       "prueba": "Propietario puede leer su documento",
@@ -65,6 +65,34 @@
     },
     {
       "prueba": "Rechaza calificación en viendo",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Rechaza transición a vista sin timestamp servidor",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Propietario puede salir de vista y limpiar la fecha",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Acepta documento heredado y permite editar campos personales",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Migra una fecha heredada desde actualizadoEn",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Acepta actualización válida de metadatos",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Rechaza duración negativa",
+      "resultado": "correcto"
+    },
+    {
+      "prueba": "Rechaza más de diez géneros",
       "resultado": "correcto"
     },
     {

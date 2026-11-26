@@ -6,6 +6,8 @@ import * as listaServicio from '../services/listaService';
 import { mensajeLista } from '../services/listaModel';
 import { leerCache, guardarCache } from '../services/cacheService';
 import { observarConexion } from '../services/conexionService';
+import { prepararResumenAnual as prepararResumenServicio, type ProgresoMetadatos, type ResultadoPreparacionAnual } from '../services/metadatosAnualesService';
+import { resumenAnual } from '../dominio/resumenAnual';
 interface Contexto {
   lista: EstadoPeticion<ItemLista[]>;
   avisoLista: string;
@@ -14,6 +16,7 @@ interface Contexto {
   eliminar: (id: string) => Promise<void>;
   agregar: (obra: Obra) => Promise<boolean>;
   recargarLista: () => void;
+  prepararResumenAnual: (anio: number, zonaHoraria: string, progreso?: (valor: ProgresoMetadatos) => void) => Promise<ResultadoPreparacionAnual>;
   sesion: EstadoSesion;
   ingresar: typeof servicio.ingresar;
   registrar: typeof servicio.registrar;
@@ -87,12 +90,26 @@ export function CarteleraProvider({ children }: { children: ReactNode }) {
   async function agregar(obra: Obra): Promise<boolean> { return listaServicio.agregar(usuarioParaEscribir(), obra); }
   async function actualizar(id: string, datos: EdicionEntrada): Promise<void> { await listaServicio.actualizar(usuarioParaEscribir(), id, datos); }
   async function eliminar(id: string): Promise<void> { await listaServicio.eliminar(usuarioParaEscribir(), id); }
+  async function prepararResumenAnual(anio: number, zonaHoraria: string, progreso?: (valor: ProgresoMetadatos) => void): Promise<ResultadoPreparacionAnual> {
+    if (!uid) throw new Error('Inicia sesión para consultar tu resumen anual.');
+    if (conexion === false) {
+      if (lista.tipo !== 'exito') throw new Error('Sin conexión y sin copia guardada para esta cuenta. Conéctate para cargar tu resumen.');
+      const resumen = resumenAnual(lista.datos, anio, zonaHoraria);
+      return { items: lista.datos, sinConexion: true, migradas: 0, fechasPendientes: resumen.obrasFechaPendiente, metadatos: { procesadas: 0, total: 0, fallidas: 0 } };
+    }
+    const resultado = await prepararResumenServicio(uid, anio, zonaHoraria, progreso);
+    const datos: DatosLista = { uid, estado: { tipo: 'exito', datos: resultado.items }, aviso: '' };
+    ultima.current = datos;
+    setDatosLista(datos);
+    await guardarCache(uid, resultado.items).catch(() => undefined);
+    return resultado;
+  }
   useEffect(() => {
     setSesion({ tipo: 'cargando' });
     try { return servicio.observarSesion(usuario => setSesion({ tipo: 'exito', usuario }), error => setSesion({ tipo: 'error', mensaje: mensajeAuth(error) })); }
     catch { setSesion({ tipo: 'error', mensaje: 'No se pudo iniciar Firebase. Revisa los valores de .env y reinicia Expo.' }); }
   }, [intento]);
-  return <Context.Provider value={{ lista, avisoLista, sinConexion: conexion === false, agregar, actualizar, eliminar, recargarLista: () => setVersionLista(value => value + 1), sesion, ingresar: servicio.ingresar, registrar: servicio.registrar, salir: servicio.salir, reintentar: () => setIntento(value => value + 1) }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ lista, avisoLista, sinConexion: conexion === false, agregar, actualizar, eliminar, recargarLista: () => setVersionLista(value => value + 1), prepararResumenAnual, sesion, ingresar: servicio.ingresar, registrar: servicio.registrar, salir: servicio.salir, reintentar: () => setIntento(value => value + 1) }}>{children}</Context.Provider>;
 }
 export function useCartelera(): Contexto {
   const context = useContext(Context);

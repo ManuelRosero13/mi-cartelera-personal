@@ -77,7 +77,7 @@ function duracionValida(value: number | null | undefined): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value > 0 && value <= 1000;
 }
 
-function requiereMetadatos(item: ItemResumenAnual): boolean {
+export function necesitaMetadatosAnuales(item: ItemResumenAnual): boolean {
   if (nombresUnicos(item.generos).length === 0) return true;
   if (item.tipo === 'tv') return false;
   return !duracionValida(item.duracionMin) || nombresUnicos(item.directores).length === 0;
@@ -131,6 +131,20 @@ export function aniosDisponibles(
   return [...years].sort((a, b) => b - a);
 }
 
+export function obrasEnAnio(
+  items: ItemResumenAnual[],
+  anio: number,
+  zonaHoraria: string,
+): ItemResumenAnual[] {
+  const vistas = new Map<string, ItemResumenAnual>();
+  for (const item of items) {
+    if (item.estado !== 'vista') continue;
+    const fecha = fechaDe(item, zonaHoraria);
+    if (fecha?.anio === anio && !vistas.has(item.id)) vistas.set(item.id, item);
+  }
+  return [...vistas.values()];
+}
+
 export function resumenAnual(
   items: ItemResumenAnual[],
   anio: number,
@@ -171,7 +185,7 @@ export function resumenAnual(
       series += 1;
     }
     agregarConteo(generoCounts, nombresUnicos(obra.generos), obra.calificacionPersonal);
-    if (requiereMetadatos(obra)) obrasSinDatos += 1;
+    if (necesitaMetadatosAnuales(obra)) obrasSinDatos += 1;
 
     if (calificacionValida(obra.calificacionPersonal)) {
       const featuredDate = destacada?.vistaEn;

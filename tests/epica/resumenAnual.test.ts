@@ -101,6 +101,17 @@ describe('resumenAnual', () => {
     expect(resumen).toMatchObject({ totalObras: 1, obrasFechaPendiente: 1 });
   });
 
+  it('excluye otros estados y deja sin director o destacada cuando no hay datos suficientes', () => {
+    const resumen = resumenAnual([
+      item({ id: 'movie_1', fecha: '2026-01-01T12:00:00Z', directores: [], calificacion: null }),
+      item({ id: 'movie_2', fecha: '2026-02-01T12:00:00Z', estado: 'viendo' }),
+    ], 2026, 'America/Guayaquil');
+
+    expect(resumen.totalObras).toBe(1);
+    expect(resumen.directorTop).toBeNull();
+    expect(resumen.destacada).toBeNull();
+  });
+
   it('suma una vez por género y desempata por promedio, sin calificaciones y alfabéticamente', () => {
     const promedio = resumenAnual([
       item({ id: 'movie_1', fecha: '2026-01-01T12:00:00Z', generos: ['Drama'], calificacion: 5 }),

@@ -40,6 +40,10 @@ Antes de empezar cualquier cambio, revisa también `docs/AUDITORIA.md` y los doc
 - Las dependencias nativas se instalan con `npx expo install` y deben ser compatibles con Expo Go. Justifica toda dependencia nueva en la spec.
 - No publiques ni subas cambios a GitHub sin que el usuario revise el entregable del hito.
 
+## Hook de formato
+
+`.claude/settings.json` activa el hook PostToolUse de Prettier para archivos editados con Claude Code. Antes de usarlo en una copia nueva, instala las dependencias con `npm install`. El hook solo procesa archivos compatibles dentro del repositorio y respetará `.prettierignore`.
+
 ## Comandos actuales
 
 - `npm test`: pruebas del modelo/caché y sensores Vitest.
